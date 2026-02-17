@@ -1,0 +1,29 @@
+# Desktop Ninja manifest — annotated example
+# Place this file at the root of your chezmoi-managed setup repo.
+
+name: "My Desktop Setup"          # Human-readable name
+author: your-github-username       # GitHub username
+os: [macos]                        # Supported OS(es): macos, linux, windows
+description: "A minimal macOS dev setup with kitty and tmux"
+tags: [macos, kitty, tmux, minimal]
+
+modules:
+  - id: kitty                      # Unique ID (kebab-case)
+    name: Kitty Terminal            # Display name
+    description: "GPU-accelerated terminal with custom keybindings"
+    path: dot_config/kitty          # chezmoi source path
+    tags: [terminal]
+
+  - id: tmux
+    name: Tmux
+    description: "Terminal multiplexer with vi bindings"
+    path: dot_tmux.conf
+    tags: [multiplexer]
+    dependencies: [kitty]           # Optional — declares install order
+
+install:
+  prerequisites:                    # Commands to install dependencies
+    - "brew install chezmoi"
+    - "brew install --cask kitty"
+    - "brew install tmux"
+  quick: "chezmoi init --apply your-org/your-setup"  # One-liner install
